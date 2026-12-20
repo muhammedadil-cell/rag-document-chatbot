@@ -5,7 +5,11 @@ def load_pdf(path):
     reader = PdfReader(path)
     pages = []
     for i, page in enumerate(reader.pages):
-        text = page.extract_text() or ""
+        raw = page.extract_text() or ""
+        # footer line remove cheyyunnu
+        text = "\n".join(
+            line for line in raw.split("\n") if "Curvelogics" not in line
+        )
         pages.append({"page": i + 1, "text": text})
     return pages
 
@@ -22,15 +26,12 @@ def chunk_text(text, chunk_size=800, overlap=150):
 
 def build_chunks(path):
     all_chunks = []
-    
     for p in load_pdf(path):
         for c in chunk_text(p["text"]):
-            if c.strip():
+            if len(c.strip()) > 100:
                 all_chunks.append({"page": p["page"], "text": c})
     return all_chunks
 
 
 if __name__ == "__main__":
     chunks = build_chunks("docs/sample.pdf")
-    print(f"Total chunks: {len(chunks)}")
-    print(chunks[0])
