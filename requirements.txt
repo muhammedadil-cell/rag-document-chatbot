@@ -1,5 +1,6 @@
 streamlit
-chromadb
+chromadb==1.5.9
+tokenizers==0.21.4
 pypdf
 google-genai
 python-dotenv
