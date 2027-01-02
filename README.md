@@ -47,6 +47,15 @@ streamlit run app.py
 - The demo shares one index between visitors, so please upload only non-sensitive documents.
 - The model can occasionally misstate details, so verify important answers against the source pages.
 
+## Evaluation
+
+Tested with `eval.py` on a 5-page sample document (`samples/ml_basics_sample.pdf`) using 20 questions:
+
+- 15 answerable questions: 15/15 answered correctly (keyword check)
+- 5 out-of-scope questions: 5/5 correctly refused ("I couldn't find that in the document")
+
+This is a small test set, so the score is indicative only. Run it with `python eval.py`.
+
 ## Author
 
 Muhammed Adil S
