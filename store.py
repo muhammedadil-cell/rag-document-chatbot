@@ -26,6 +26,22 @@ def search(question, n_results=3):
     return list(zip(res["documents"][0], res["metadatas"][0]))
 
 
+def sample_chunks(n=10):
+    """Document-il ninnu evenly spread aaya n chunks (summary-kku vendi)."""
+    collection = client.get_collection("docs")
+    data = collection.get(include=["documents", "metadatas"])
+    items = sorted(
+        zip(data["ids"], data["documents"], data["metadatas"]),
+        key=lambda x: int(x[0]),
+    )
+    if len(items) <= n:
+        picked = items
+    else:
+        step = len(items) / n
+        picked = [items[int(i * step)] for i in range(n)]
+    return [(doc, meta) for _, doc, meta in picked]
+
+
 if __name__ == "__main__":
     build_index()
     q = input("Ask a question about your PDF: ")
